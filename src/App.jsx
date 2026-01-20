@@ -27,7 +27,6 @@ function App() {
     setFilterType(type);
   };
 
-  // Update favorite count periodically
   useEffect(() => {
     const interval = setInterval(updateFavoriteCount, 1000);
     return () => clearInterval(interval);

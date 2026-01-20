@@ -29,31 +29,26 @@ const movieService = {
     }
   },
 
-  // Get recent/new movies by searching for recent years and popular terms
   getRecentMovies: async (type = '') => {
     try {
       const currentYear = new Date().getFullYear();
       const recentYears = [currentYear, currentYear - 1, currentYear - 2];
       
-      // Popular search terms for recent movies
       const searchTerms = [
         'marvel', 'spider', 'batman', 'joker', 'dune', 
         'avatar', 'guardians', 'thor', 'black', 'fast'
       ];
       
-      // Try multiple searches to get a good mix of recent content
       const randomTerm = searchTerms[Math.floor(Math.random() * searchTerms.length)];
       const randomYear = recentYears[Math.floor(Math.random() * recentYears.length)];
       
       const typeParam = type ? `&type=${type}` : '';
       
-      // Search with year to get more recent results
       const response = await fetch(
         `${API_URL}?apikey=${API_KEY}&s=${randomTerm}&y=${randomYear}${typeParam}`
       );
       const data = await response.json();
       
-      // If that fails, fallback to search without year
       if (data.Response === 'False') {
         return await movieService.searchMovies(randomTerm, type, 1);
       }

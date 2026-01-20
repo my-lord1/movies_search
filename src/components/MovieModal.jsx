@@ -1,7 +1,3 @@
-
-// ============================================
-// src/components/MovieModal.jsx
-// ============================================
 import React, { useState, useEffect } from 'react';
 import { X, Heart, Star, Clock, Calendar, Film } from 'lucide-react';
 import movieService from '../services/movieService';
@@ -10,6 +6,7 @@ const MovieModal = ({ movie, onClose, isFavorite, onToggleFavorite }) => {
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -25,6 +22,10 @@ const MovieModal = ({ movie, onClose, isFavorite, onToggleFavorite }) => {
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 300);
     onToggleFavorite(movie);
+  };
+
+  const handleImageError = () => {
+    setImageError(true);
   };
 
   return (
@@ -66,16 +67,17 @@ const MovieModal = ({ movie, onClose, isFavorite, onToggleFavorite }) => {
         ) : details && details.Response !== 'False' ? (
           <div className="flex flex-col md:flex-row gap-6 p-6">
             <div className="md:w-1/3">
-              {details.Poster !== 'N/A' ? (
+              {details.Poster && details.Poster !== 'N/A' && !imageError ? (
                 <img 
                   src={details.Poster} 
                   alt={details.Title}
                   className="w-full rounded-lg shadow-lg"
+                  onError={handleImageError}
                 />
               ) : (
-                <div className="w-full aspect-[2/3] bg-[#354F52] rounded-lg flex flex-col items-center justify-center">
-                  <Film size={64} className="text-[#CAD2C5] opacity-50" />
-                  <p className="text-[#CAD2C5] text-sm mt-2 opacity-50">No Poster Available</p>
+                <div className="w-full aspect-[2/3] bg-[#354F52] rounded-lg flex flex-col items-center justify-center p-6">
+                  <Film size={80} className="text-[#CAD2C5] opacity-50 mb-3" />
+                  <p className="text-[#CAD2C5] text-center opacity-50">No Poster Available</p>
                 </div>
               )}
             </div>
@@ -171,5 +173,3 @@ const MovieModal = ({ movie, onClose, isFavorite, onToggleFavorite }) => {
 };
 
 export default MovieModal;
-
-

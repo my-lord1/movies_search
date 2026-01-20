@@ -1,6 +1,3 @@
-// ============================================
-// src/components/EmptyState.jsx
-// ============================================
 import React from 'react';
 import { Heart, Film } from 'lucide-react';
 

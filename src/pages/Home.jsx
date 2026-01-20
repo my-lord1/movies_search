@@ -1,6 +1,3 @@
-// ============================================
-// src/pages/Home.jsx
-// ============================================
 import React, { useState, useEffect } from 'react';
 import MovieCard from '../components/MovieCard';
 import MovieModal from '../components/MovieModal';
@@ -79,12 +76,12 @@ const Home = ({ searchTerm, filterType }) => {
   return (
     <div className="container mx-auto px-4 py-8">
       {loading && movies.length === 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-          <LoadingCards count={30} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <LoadingCards count={15} />
         </div>
       ) : movies.length > 0 ? (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
             {movies.map((movie) => (
               <MovieCard
                 key={movie.imdbID}
@@ -97,11 +94,11 @@ const Home = ({ searchTerm, filterType }) => {
           </div>
 
           {canLoadMore && (
-            <div className="flex justify-center mt-8">
+            <div className="flex justify-center mt-10">
               <button
                 onClick={handleLoadMore}
                 disabled={loading}
-                className="bg-[#84A98C] hover:bg-[#52796F] text-[#2F3E46] font-bold py-3 px-8 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-[0_0_20px_rgba(132,169,140,0.6)]"
+                className="bg-[#84A98C] hover:bg-[#52796F] text-[#2F3E46] font-bold py-3 px-10 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-[0_0_20px_rgba(132,169,140,0.6)] text-lg"
               >
                 {loading ? 'Loading...' : 'Load More'}
               </button>

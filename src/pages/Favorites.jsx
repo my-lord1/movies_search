@@ -1,6 +1,3 @@
-// ============================================
-// src/pages/Favorites.jsx
-// ============================================
 import React, { useState, useEffect } from 'react';
 import MovieCard from '../components/MovieCard';
 import MovieModal from '../components/MovieModal';
@@ -34,7 +31,7 @@ const Favorites = () => {
       <h1 className="text-3xl font-bold text-[#CAD2C5] mb-6">My Favorites ❤️</h1>
       
       {favorites.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {favorites.map((movie) => (
             <MovieCard
               key={movie.imdbID}

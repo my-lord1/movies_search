@@ -1,6 +1,3 @@
-// ============================================
-// src/components/Header.jsx
-// ============================================
 import React, { useState } from 'react';
 import { Search, Heart } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -107,5 +104,3 @@ const Header = ({ onSearch, onFilterChange, favoriteCount }) => {
 };
 
 export default Header;
-
-
